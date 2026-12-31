@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171915" />
+    <meta name="description" content="Play Tic-Tac-Toe with a friend on one screen." />
+    <title>Tic-Tac-Toe - CKT MNND</title>
+    <link rel="stylesheet" href="../arcade.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CKT MNND home">ckt<span>mnnd</span></a>
+      <div class="topbar-links"><a class="back-link" href="/games/">← All games</a></div>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span></span> Game 03 / Two player</p>
+        <h1>Tic-<em>Tac-Toe</em></h1>
+        <p class="intro-copy">A classic head-to-head. Pass the screen, take turns, and get three in a row.</p>
+      </section>
+      <!-- The game script creates nine buttons and handles both players locally. -->
+      <section class="arcade" aria-label="Tic-Tac-Toe game">
+        <div class="arcade-header">
+          <div class="game-stat"><span>Turn</span><strong id="turn">X</strong></div>
+          <div class="game-stat"><span>Score · X / O</span><strong><span id="score-x">0</span> / <span id="score-o">0</span></strong></div>
+        </div>
+        <div class="arcade-content">
+          <div class="tic-grid" id="tic-grid" role="group" aria-label="Tic-Tac-Toe board"></div>
+          <p class="game-message" id="message" aria-live="polite">X goes first.</p>
+          <button class="game-button" id="restart" type="button">New round</button>
+        </div>
+      </section>
+      <p class="hint">Two players, one device. Score resets when you refresh the page.</p>
+    </main>
+    <footer><p>© <span class="year"></span> CKT MNND</p><p>Your move.</p></footer>
+    <script src="tic-tac-toe.js"></script>
+  </body>
+</html>

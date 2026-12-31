@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a20" />
+    <meta name="description" content="Play Pulse Runner, an original beat-guided jumping game." />
+    <title>Pulse Runner - CKT MNND</title>
+    <link rel="stylesheet" href="../arcade.css" />
+    <link rel="stylesheet" href="pulse-runner.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CKT MNND home">ckt<span>mnnd</span></a>
+      <div class="topbar-links">
+        <a class="back-link" href="/games/">← All games</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span></span> Game 06 / Rhythm runner</p>
+        <h1>Pulse <em>Runner</em></h1>
+        <p class="intro-copy">
+          The track keeps moving. Jump the glowing hurdles, follow the pulse, and
+          reach the finish without crashing.
+        </p>
+      </section>
+
+      <section class="arcade runner-game" aria-label="Pulse Runner game">
+        <div class="runner-hud">
+          <div class="runner-stat">
+            <span>Course</span>
+            <strong id="progress-label">0%</strong>
+          </div>
+          <div class="runner-stat runner-best">
+            <span>Best</span>
+            <strong id="best-label">0%</strong>
+          </div>
+          <div class="runner-progress" id="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="progress-fill"></span>
+          </div>
+        </div>
+
+        <div class="runner-stage">
+          <canvas
+            id="runner-canvas"
+            tabindex="0"
+            aria-label="Pulse Runner track. Press Space, W, or Up Arrow to jump."
+          ></canvas>
+          <div class="stage-message" id="stage-message" aria-live="polite">
+            Start a run when you're ready.
+          </div>
+        </div>
+
+        <div class="runner-controls">
+          <button class="game-button" id="start-button" type="button">Start run</button>
+          <button class="game-button jump-button" id="jump-button" type="button" disabled>Jump</button>
+        </div>
+        <p class="runner-status" id="runner-status" aria-live="polite">A short course, one jump at a time.</p>
+      </section>
+
+      <p class="hint">Jump with Space, W, ↑, click the track, or tap Jump. Restart anytime to try again.</p>
+    </main>
+
+    <footer>
+      <p>© <span class="year"></span> CKT MNND</p>
+      <p>Find the pulse.</p>
+    </footer>
+
+    <script src="pulse-runner.js"></script>
+  </body>
+</html>

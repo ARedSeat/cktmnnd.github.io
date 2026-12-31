@@ -1,0 +1,130 @@
+/* Pulse Runner uses its own track palette while reusing the shared arcade layout. */
+:root {
+  --track-bg: #111a20;
+  --track-panel: #18262c;
+  --track-line: #2c4548;
+  --track-mint: #81e4c4;
+  --track-coral: #ff765b;
+}
+
+.runner-game {
+  max-width: 980px;
+  padding: 18px;
+  background: var(--track-panel);
+}
+
+.runner-hud {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 2px 4px 18px;
+  border-bottom: 1px solid rgba(241, 240, 233, 0.15);
+}
+
+.runner-stat span,
+.runner-stat strong {
+  display: block;
+}
+
+.runner-stat span {
+  margin-bottom: 5px;
+  color: #a7b7b2;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.runner-stat strong {
+  color: var(--track-mint);
+  font: 400 24px Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.runner-best { text-align: right; }
+.runner-best strong { color: var(--paper); }
+
+.runner-progress {
+  grid-column: 1 / -1;
+  height: 4px;
+  overflow: hidden;
+  background: #304047;
+}
+
+.runner-progress span {
+  width: 0;
+  height: 100%;
+  display: block;
+  background: var(--track-mint);
+  transition: width 100ms linear;
+}
+
+.runner-stage {
+  position: relative;
+  overflow: hidden;
+  margin-top: 14px;
+  background: var(--track-bg);
+}
+
+#runner-canvas {
+  width: 100%;
+  height: clamp(250px, 38vw, 360px);
+  display: block;
+  touch-action: manipulation;
+  outline: none;
+}
+
+#runner-canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--track-mint);
+}
+
+.stage-message {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(90%, 390px);
+  padding: 14px 18px;
+  transform: translate(-50%, -50%);
+  background: rgba(17, 26, 32, 0.88);
+  color: var(--paper);
+  text-align: center;
+  font: 400 21px Georgia, serif;
+  pointer-events: none;
+}
+
+.stage-message[hidden] { display: none; }
+
+.runner-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.runner-controls .game-button {
+  min-width: 130px;
+  background: var(--track-mint);
+}
+
+.runner-controls .game-button:hover:not(:disabled) { background: #a5f1d9; }
+.runner-controls .game-button:disabled { cursor: not-allowed; opacity: 0.45; }
+.runner-controls .jump-button { min-width: 100px; background: var(--track-coral); }
+.runner-controls .jump-button:hover:not(:disabled) { background: #ff9a83; }
+
+.runner-status {
+  min-height: 20px;
+  margin: 14px 4px 0;
+  color: #b7c5c0;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .runner-game { padding: 14px; }
+  .runner-controls .game-button { flex: 1; min-width: 0; }
+  .stage-message { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runner-progress span { transition: none; }
+}

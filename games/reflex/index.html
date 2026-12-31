@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171915" />
+    <meta name="description" content="Test your reaction speed with Reflex Test." />
+    <title>Reflex Test - CKT MNND</title>
+    <link rel="stylesheet" href="../arcade.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CKT MNND home">ckt<span>mnnd</span></a>
+      <div class="topbar-links"><a class="back-link" href="/games/">← All games</a></div>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span></span> Game 05 / Reflex</p>
+        <h1>Reflex <em>Test</em></h1>
+        <p class="intro-copy">Wait for the panel to turn green, then click as fast as you can. Complete five rounds to get your average.</p>
+      </section>
+      <!-- The panel button also indicates whether the player should wait or click. -->
+      <section class="arcade" aria-label="Reflex Test game">
+        <div class="arcade-header">
+          <div class="game-stat"><span>Round</span><strong id="round">0 / 5</strong></div>
+          <div class="game-stat"><span>Last</span><strong id="last">—</strong></div>
+          <div class="game-stat"><span>Best avg</span><strong id="best">—</strong></div>
+        </div>
+        <div class="arcade-content">
+          <div class="reflex-panel" id="reflex-panel">
+            <button id="reflex-button" type="button">Start test</button>
+          </div>
+          <p class="game-message" id="message" aria-live="polite">Press start when you're ready.</p>
+        </div>
+      </section>
+      <p class="hint">Early click? That's a false start—your round will reset. Best average is saved in this browser.</p>
+    </main>
+    <footer><p>© <span class="year"></span> CKT MNND</p><p>Wait for green.</p></footer>
+    <script src="reflex.js"></script>
+  </body>
+</html>

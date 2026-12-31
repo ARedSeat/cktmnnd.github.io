@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171915" />
+    <meta name="description" content="Play Shape Hunt, a quick shape-matching arcade game." />
+    <title>Shape Hunt - CKT MNND</title>
+    <link rel="stylesheet" href="../games.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CKT MNND home">ckt<span>mnnd</span></a>
+      <a class="back-link" href="/games/">← All games</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span></span> A tiny arcade game</p>
+        <h1>Shape <em>Hunt</em></h1>
+        <p class="intro-copy">Find the matching shape. Be quick, keep your streak, and see how many you can catch in 30 seconds.</p>
+      </section>
+
+      <!-- The script updates these scores and builds the clickable shape grid. -->
+      <section class="game" aria-label="Shape Hunt game">
+        <div class="game-top">
+          <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+          <div class="stat timer-stat"><span>Time</span><strong><span id="timer">30</span><small>s</small></strong></div>
+          <div class="stat"><span>Best</span><strong id="best">0</strong></div>
+        </div>
+
+        <div class="play-area">
+          <div class="prompt">
+            <p id="prompt-label">Find this shape</p>
+            <div id="target" class="shape target-shape circle" role="img" aria-label="Circle"></div>
+          </div>
+          <div class="grid" id="shape-grid" aria-label="Choose the matching shape"></div>
+          <div class="game-message" id="message" aria-live="polite">Ready when you are.</div>
+          <button class="start-button" id="start-button" type="button">Start game <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <p class="hint">Tip: click or tap a matching shape. Every correct pick starts a new round.</p>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> CKT MNND</p>
+      <p>Play fair. Have fun.</p>
+    </footer>
+
+    <script src="../games.js"></script>
+  </body>
+</html>

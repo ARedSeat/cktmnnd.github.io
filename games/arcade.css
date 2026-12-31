@@ -1,0 +1,97 @@
+/* Common theme and layout for the four games that share the arcade template. */
+:root {
+  --ink: #171915;
+  --paper: #f1f0e9;
+  --lime: #d8ff45;
+  --muted: #777a70;
+  --line: rgba(23, 25, 21, 0.14);
+  --panel: #20231d;
+  --panel-soft: #292d26;
+  --panel-muted: #a7aa9f;
+}
+
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh; margin: 0; background: var(--paper); color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.topbar, main, footer { width: min(1400px, calc(100% - 80px)); margin: 0 auto; }
+.topbar { height: 96px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { font-size: 26px; font-weight: 800; letter-spacing: -1.5px; }
+.brand span { color: #86a51f; }
+.topbar-links { display: flex; align-items: center; gap: 24px; }
+.back-link { padding-bottom: 5px; border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 800; }
+.intro { max-width: 800px; padding: 70px 0 40px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; }
+.eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(216,255,69,.25); }
+h1 { margin: 0; font: 400 clamp(64px, 8vw, 104px)/.88 Georgia, "Times New Roman", serif; letter-spacing: -6px; }
+h1 em { color: var(--lime); font-weight: 400; text-shadow: 1px 0 var(--ink), -1px 0 var(--ink); -webkit-text-stroke: 1px var(--ink); }
+.intro-copy { max-width: 540px; margin: 20px 0 0; color: #62655b; font-size: 15px; line-height: 1.65; }
+.arcade { max-width: 780px; margin: 0 auto 24px; padding: 24px; background: var(--panel); color: var(--paper); }
+.arcade-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(241,240,233,.16); padding: 0 0 17px; }
+.game-stat span { display: block; margin-bottom: 5px; color: var(--panel-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; }
+.game-stat strong { font: 400 24px Georgia, serif; font-variant-numeric: tabular-nums; }
+.arcade-content { min-height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 26px 0 12px; }
+.game-message { min-height: 24px; margin: 16px 0; color: #c0c2b9; text-align: center; font-size: 13px; }
+.game-button {
+  min-height: 46px; padding: 0 18px; border: 0; background: var(--lime); color: var(--ink);
+  font: 800 12px Arial, Helvetica, sans-serif; cursor: pointer;
+}
+.game-button:hover { background: #e4ff80; }
+.game-button:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.hint { margin: 0 0 70px; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.6; }
+footer { min-height: 100px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+footer p { margin: 0; }
+
+/* Memory Match: cards reveal their symbol when selected. */
+.memory-grid { width: min(100%, 420px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.memory-card {
+  aspect-ratio: 1; display: grid; place-items: center; border: 1px solid rgba(241,240,233,.15);
+  background: var(--panel-soft); color: var(--lime); font-size: 30px; cursor: pointer;
+}
+.memory-card:hover:not(:disabled) { background: #34392e; }
+.memory-card.revealed, .memory-card.matched { background: #39422a; border-color: var(--lime); }
+.memory-card.matched { cursor: default; }
+
+/* Tic-Tac-Toe: a three-by-three board for two local players. */
+.tic-grid { width: min(100%, 330px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tic-cell { aspect-ratio: 1; border: 1px solid rgba(241,240,233,.2); background: var(--panel-soft); color: var(--lime); font: 400 56px Georgia, serif; cursor: pointer; }
+.tic-cell:hover:not(:disabled) { background: #34392e; }
+.tic-cell:disabled { cursor: default; }
+
+/* Math Dash: equation and answer form stay together at small widths. */
+.math-question { margin: 0 0 24px; font: 400 clamp(48px, 10vw, 76px) Georgia, serif; }
+.math-form { width: min(100%, 360px); display: flex; gap: 8px; }
+.math-form input { width: 100%; min-width: 0; padding: 0 14px; border: 1px solid rgba(241,240,233,.2); background: var(--panel-soft); color: var(--paper); font: 18px Arial, sans-serif; }
+.math-form input::placeholder { color: var(--panel-muted); }
+.math-form .game-button { flex: 0 0 auto; }
+
+/* Reflex Test: panel colors track waiting, ready, and false-start states. */
+.reflex-panel {
+  width: min(100%, 460px); min-height: 220px; display: grid; place-items: center;
+  border: 1px solid rgba(241,240,233,.16); background: #292d26; transition: background 160ms ease;
+}
+.reflex-panel.waiting { background: #8e4537; }
+.reflex-panel.ready { background: #8ab52f; }
+.reflex-panel.false-start { background: #8e4537; }
+.reflex-panel p { padding: 24px; color: white; text-align: center; font: 400 24px Georgia, serif; }
+.reflex-panel button { width: 100%; height: 100%; min-height: 220px; border: 0; background: transparent; color: white; font: 400 24px Georgia, serif; cursor: pointer; }
+
+/* Shared mobile sizing for all four game pages. */
+@media (max-width: 600px) {
+  .topbar, main, footer { width: calc(100% - 40px); }
+  .topbar { height: 78px; }
+  .topbar-links { gap: 12px; }
+  .intro { padding: 55px 0 32px; }
+  h1 { font-size: 64px; letter-spacing: -4px; }
+  .arcade { padding: 16px; }
+  .arcade-content { min-height: 320px; }
+  .memory-grid { gap: 7px; }
+  .memory-card { font-size: 24px; }
+  .tic-cell { font-size: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

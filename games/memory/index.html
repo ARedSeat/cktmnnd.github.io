@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171915" />
+    <meta name="description" content="Play Memory Match and find all six pairs." />
+    <title>Memory Match - CKT MNND</title>
+    <link rel="stylesheet" href="../arcade.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CKT MNND home">ckt<span>mnnd</span></a>
+      <div class="topbar-links"><a class="back-link" href="/games/">← All games</a></div>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span></span> Game 02 / Memory</p>
+        <h1>Memory <em>Match</em></h1>
+        <p class="intro-copy">Flip two cards at a time. Match all six pairs in as few moves as you can.</p>
+      </section>
+      <!-- The board is generated from six symbol pairs when the game starts. -->
+      <section class="arcade" aria-label="Memory Match game">
+        <div class="arcade-header">
+          <div class="game-stat"><span>Moves</span><strong id="moves">0</strong></div>
+          <div class="game-stat"><span>Pairs</span><strong><span id="pairs">0</span> / 6</strong></div>
+        </div>
+        <div class="arcade-content">
+          <div class="memory-grid" id="memory-grid" aria-label="Memory cards"></div>
+          <p class="game-message" id="message" aria-live="polite">Ready? Start a new game.</p>
+          <button class="game-button" id="restart" type="button">Start game</button>
+        </div>
+      </section>
+      <p class="hint">Take your time—there's no clock. The fewest moves is the best score.</p>
+    </main>
+    <footer><p>© <span class="year"></span> CKT MNND</p><p>Find the pairs.</p></footer>
+    <script src="memory.js"></script>
+  </body>
+</html>

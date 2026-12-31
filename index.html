@@ -1,0 +1,156 @@
+<!--ahhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh-->
+<!--bạn có biết Trí Tuệ là ai không?-->
+<!--Github: ARedSeat-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10110f" />
+    <meta
+      name="description"
+      content="The personal portfolio of cktmnnd - designer and developer."
+    />
+    <title>cktmnnd</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main navigation: section links stay on this page; Games and Leaderboard are separate pages. -->
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="cktmnnd home">
+          ckt<span>mnnd</span>
+        </a>
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span></span>
+          <span></span>
+          <span class="sr-only">Toggle menu</span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="/games/">Games</a></li>
+          <li><a href="/leaderboard/">Leaderboard</a></li>
+          <li><a class="nav-contact" href="#contact">Get in touch</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> Independent creative developer</p>
+          <h1>CKT <em>MNND</em></h1>
+          <p class="hero-text">
+            Another day of making random shapes and pushing pixels. I design and
+            build digital experiences that are simple, functional, and beautiful.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">
+              Check it out! <span aria-hidden="true">↘</span>
+            </a>
+            <a class="text-link" href="#about">About me <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-art reveal">
+          <div class="orb orb-one" aria-hidden="true"></div>
+          <div class="orb orb-two" aria-hidden="true"></div>
+          <div class="grid-sphere" aria-hidden="true">
+            <div class="sphere-line"></div>
+            <div class="sphere-line"></div>
+            <div class="sphere-line"></div>
+            <div class="sphere-line"></div>
+          </div>
+          <p>Since<br />2025 - 2026</p>
+        </div>
+      </section>
+
+      <!-- These are project previews, not links, until real project pages are available. -->
+      <section class="work" id="work">
+        <div class="section-heading reveal">
+          <p>01 / Selected work</p>
+          <h2>Recent projects</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project project-large reveal">
+            <div class="project-card">
+              <div class="project-image project-image-one" aria-hidden="true">
+                <div class="poster poster-one">
+                  <span>FORM</span>
+                  <strong>01</strong>
+                </div>
+              </div>
+              <div class="project-meta">
+                <div>
+                  <h3>GDPS SERVER</h3>
+                  <p>Server / Digital</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-card">
+              <div class="project-image project-image-two" aria-hidden="true">
+                <div class="poster poster-two">
+                  <span>N / 02</span>
+                  <div class="poster-mark"></div>
+                </div>
+              </div>
+              <div class="project-meta">
+                <div>
+                  <h3>CKTMNND</h3>
+                  <p>Website</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Short bio with a link to the contact section. -->
+      <section class="about" id="about">
+        <div class="about-label reveal">
+          <p>02 / About</p>
+        </div>
+        <div class="about-copy reveal">
+          <h2>About me<br /><em>ARS</em> or ARedSeat</h2>
+          <p>
+            I’m a designer and developer who loves to explore the intersection of
+            games and technology. I create digital experiences that are not only
+            visually appealing but also intuitive and functional. My work is
+            driven by a passion for innovation and a commitment to delivering
+            meaningful solutions.
+          </p>
+          <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- Keep this as text until a real contact address is available. -->
+      <section class="contact" id="contact">
+        <p class="reveal">Have a project in mind?</p>
+        <p class="contact-link reveal">Let's make it happen</p>
+      </section>
+    </main>
+
+    <!-- The year is set by script.js. These profile names are plain text until profile URLs exist. -->
+    <footer>
+      <a class="brand footer-brand" href="#top">ckt<span>mnnd</span></a>
+      <p>© <span id="year"></span> cktmnnd</p>
+      <div class="socials">
+        <span>Instagram</span>
+        <span>GitHub</span>
+        <span>LinkedIn</span>
+      </div>
+    </footer>
+
+    <!-- Handles the mobile menu, scroll reveals, and current footer year. -->
+    <script src="script.js"></script>
+  </body>
+</html>

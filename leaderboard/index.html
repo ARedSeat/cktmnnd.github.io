@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171915" />
+    <meta name="description" content="CKT MNND community leaderboard." />
+    <title>Leaderboard - CKT MNND</title>
+    <!-- Apply a saved/system theme before first paint to avoid a light-to-dark flash. -->
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("leaderboard-theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="leaderboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CKT MNND home">ckt<span>mnnd</span></a>
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Dark</span>
+        </button>
+        <a class="back-link" href="/">← Back to home</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow"><span></span> Community rankings</p>
+          <h1>Leaderboard</h1>
+        </div>
+        <div class="hero-stat">
+          <strong>192</strong>
+          <span>CT Here</span>
+        </div>
+      </section>
+
+      <!-- Demo ranking data is written in the page; filters only change its display. -->
+      <section class="board" aria-label="Leaderboard rankings">
+        <div class="board-toolbar">
+          <div class="tabs" role="tablist" aria-label="Ranking period">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-period="week">This week</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-period="month">This month</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-period="all">All time</button>
+          </div>
+          <label class="search">
+            <span class="sr-only">Search players</span>
+            <input id="player-search" type="search" placeholder="Search player" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="podium" aria-label="Top 3 CTs">
+          <article class="podium-card second">
+            <p class="place">02</p>
+            <div class="avatar avatar-two">SK</div>
+            <h2>Laughing</h2>
+            <p class="score" data-base-score="18420">18,420 <span>PTS</span></p>
+          </article>
+          <article class="podium-card first">
+            <div class="crown" aria-hidden="true">♛</div>
+            <p class="place">01</p>
+            <div class="avatar avatar-one">AV</div>
+            <h2>Throwing Chalk</h2>
+            <p class="score" data-base-score="21150">21,150 <span>PTS</span></p>
+          </article>
+          <article class="podium-card third">
+            <p class="place">03</p>
+            <div class="avatar avatar-three">MZ</div>
+            <h2>Internet Bullying</h2>
+            <p class="score" data-base-score="17680">17,680 <span>PTS</span></p>
+          </article>
+        </div>
+
+        <div class="rankings">
+          <div class="rank-head" aria-hidden="true">
+            <span>Rank</span>
+            <span>Player</span>
+            <span>Wins</span>
+            <span>Points</span>
+          </div>
+          <div id="ranking-list">
+            <article class="rank-row" data-name="... love ...">
+              <span class="rank">04</span>
+              <div class="player"><div class="avatar avatar-small">NR</div><div><strong>... love ...</strong><small>Rising</small></div></div>
+              <span class="wins">38</span>
+              <strong class="points" data-base-score="15940">15,940</strong>
+            </article>
+            <article class="rank-row" data-name="Who asks">
+              <span class="rank">05</span>
+              <strong class="points" data-base-score="15310">15,310</strong>
+            </article>
+            <article class="rank-row" data-name="Not sure yet">
+              <span class="rank">06</span>
+              <div class="player"><div class="avatar avatar-small blue">JP</div><div><strong>Not sure yet</strong><small>Explorer</small></div></div>
+              <span class="wins">34</span>
+              <strong class="points" data-base-score="14820">14,820</strong>
+            </article>
+            <article class="rank-row" data-name="idk">
+              <span class="rank">07</span>
+              <div class="player"><div class="avatar avatar-small green">TM</div><div><strong>idk</strong><small>Veteran</small></div></div>
+              <span class="wins">31</span>
+              <strong class="points" data-base-score="13960">13,960</strong>
+            </article>
+            <article class="rank-row" data-name="toi ko biet">
+              <span class="rank">08</span>
+              <div class="player"><div class="avatar avatar-small coral">LQ</div><div><strong>toi khong biet</strong><small>Focused</small></div></div>
+              <span class="wins">29</span>
+              <strong class="points" data-base-score="13240">13,240</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> CKT MNND</p>
+      <p>Season 04 / 2026</p>
+    </footer>
+
+    <script src="leaderboard.js"></script>
+  </body>
+</html>

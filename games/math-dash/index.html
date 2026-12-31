@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171915" />
+    <meta name="description" content="Play Math Dash and solve quick sums against the clock." />
+    <title>Math Dash - CKT MNND</title>
+    <link rel="stylesheet" href="../arcade.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CKT MNND home">ckt<span>mnnd</span></a>
+      <div class="topbar-links"><a class="back-link" href="/games/">← All games</a></div>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span></span> Game 04 / Quick thinking</p>
+        <h1>Math <em>Dash</em></h1>
+        <p class="intro-copy">Solve the sums before the clock hits zero. Add, subtract, multiply—keep your focus and chase a new high score.</p>
+      </section>
+      <!-- The form submits answers with either Enter or the on-screen button. -->
+      <section class="arcade" aria-label="Math Dash game">
+        <div class="arcade-header">
+          <div class="game-stat"><span>Score</span><strong id="score">0</strong></div>
+          <div class="game-stat"><span>Time</span><strong><span id="timer">30</span>s</strong></div>
+          <div class="game-stat"><span>Best</span><strong id="best">0</strong></div>
+        </div>
+        <div class="arcade-content">
+          <p class="math-question" id="question" aria-live="polite">Ready?</p>
+          <form class="math-form" id="answer-form">
+            <label class="sr-only" for="answer">Your answer</label>
+            <input id="answer" type="number" inputmode="numeric" placeholder="Answer" autocomplete="off" disabled />
+            <button class="game-button" id="submit" type="submit">Start</button>
+          </form>
+          <p class="game-message" id="message" aria-live="polite">You have 30 seconds. Ready?</p>
+        </div>
+      </section>
+      <p class="hint">Press Enter or tap Submit to answer. A wrong answer won't cost points—just keep going.</p>
+    </main>
+    <footer><p>© <span class="year"></span> CKT MNND</p><p>Think fast.</p></footer>
+    <script src="math-dash.js"></script>
+  </body>
+</html>
